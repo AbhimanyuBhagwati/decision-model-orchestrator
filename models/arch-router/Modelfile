@@ -1,0 +1,10 @@
+# katanemo/Arch-Router-1.5B (Q4_K_M), a model fine-tuned from Qwen2.5-1.5B only to pick routes.
+# Source: https://huggingface.co/katanemo/Arch-Router-1.5B.gguf   Licence: see LICENSE in this folder.
+# The template is plain ChatML, as in the model's tokenizer_config.json.
+FROM ./Arch-Router-1.5B-Q4_K_M.gguf
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop <|im_end|>
+PARAMETER temperature 0

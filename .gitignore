@@ -1,0 +1,6 @@
+.cache/
+logs/
+__pycache__/
+*.gguf
+data/shop.db
+eval/results/progress.json
